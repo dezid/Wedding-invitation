@@ -111,8 +111,8 @@ window.WEDDING_CONFIG = {
                "endpoint" Formspree, Google Apps Script, or your own server
                "netlify"  Netlify Forms (only when hosted on Netlify)         */
   rsvp: {
-    provider: "",
-    endpoint: "",              // e.g. "https://formspree.io/f/xxxxxxx"
+    provider: "endpoint",
+    endpoint: "https://script.google.com/macros/s/AKfycbyL10s53Kto5nYBAjrrLHJZcjWdXzOPRc0YtCUbOnkV-ugiy2is2AwMj2_2D76dJACP0g/exec",              // e.g. "https://formspree.io/f/xxxxxxx"
     maxGuests: 6
   }
 };
