@@ -1,122 +1,184 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wedding Invitation</title>
-<style>
-:root{--gold:#c99b45;--ink:#34271f;--cream:#fffaf1;--rose:#a75c58}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,serif}
-.hero{min-height:88vh;display:grid;place-items:center;text-align:center;padding:48px 20px;background:linear-gradient(#24170d77,#24170d88),url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85') center/cover;color:white}
-.card{max-width:760px;padding:45px 25px;border:1px solid #e7c77f;background:#fffaf1ed;color:var(--ink);box-shadow:0 15px 50px #0003}
-.kicker{letter-spacing:5px;text-transform:uppercase;color:var(--gold);font-size:12px}
-h1{font-size:clamp(42px,8vw,76px);font-weight:normal;margin:16px 0}
-.names{font-size:clamp(24px,5vw,38px);color:var(--rose);margin:12px}
-.date{font-size:20px;margin:18px 0}.ornament{color:var(--gold);font-size:26px}
-button,.upload{border:1px solid var(--gold);background:#fff8e9;color:var(--ink);padding:10px 15px;border-radius:24px;cursor:pointer;font:inherit}
-.musicbar{position:fixed;z-index:5;right:14px;top:14px;background:#fffaf1ed;padding:9px;border-radius:30px;box-shadow:0 3px 16px #0002}
-section{padding:65px 20px;text-align:center}.wrap{max-width:1050px;margin:auto}
-h2{font-weight:normal;font-size:34px;color:var(--rose)}
-.countdown{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:28px auto}
-.time{min-width:90px;padding:18px 12px;background:white;border:1px solid #ead8b5}.time b{display:block;font-size:30px;color:var(--rose)}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
-.tile{position:relative;min-height:210px;background:linear-gradient(135deg,#e8d7b9,#b98d78);overflow:hidden;display:grid;place-items:center;color:#fff}
-.tile img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
-.tile span{z-index:1;background:#34271f99;padding:9px 13px}
-.tile input{position:absolute;z-index:2;bottom:10px;left:50%;transform:translateX(-50%);width:88%;font:12px Arial;color:white}
-footer{padding:35px;text-align:center;background:#3b2b24;color:#fff}
-@media(min-width:700px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{min-height:260px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0a">
+  <!-- Link previews (WhatsApp etc.) read these directly: edit here if you want names in the preview -->
+  <title>Wedding Invitation</title>
+  <meta name="description" content="You are warmly invited to celebrate our wedding.">
+  <meta property="og:title" content="Wedding Invitation">
+  <meta property="og:description" content="You are warmly invited to celebrate our wedding.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-<div class="musicbar">
-  <button id="soundBtn" type="button">🔊 Enable song / Mute</button>
-  <span style="font:12px Arial">Amharic wedding song</span>
-  <div id="ytPlayer" style="position:fixed;width:1px;height:1px;left:-10px;top:-10px;overflow:hidden"></div>
-</div>
-<header class="hero">
- <div class="card">
-  <div class="kicker">Together with our families</div>
-  <div class="ornament">✦ ❀ ✦</div>
-  <h1>Wedding Invitation</h1>
-  <div class="names">Dawit &amp; Gelila</div>
-  <p>With grateful hearts and joy in Christ, Dawit and Gelila invite you to celebrate their wedding.</p>
-  <div class="date">20 February 2027</div>
-  <p>Bethel Apostolic Ark · Tetlow Lane, Salford</p>
-  <a href="#details"><button>View Invitation</button></a>
- </div>
-</header>
-<section id="details"><div class="wrap">
- <div class="kicker">The big day</div><h2>Counting down to our forever</h2>
- <div class="countdown" id="countdown">
-  <div class="time"><b id="days">—</b>Days</div><div class="time"><b id="hours">—</b>Hours</div>
-  <div class="time"><b id="minutes">—</b>Minutes</div><div class="time"><b id="seconds">—</b>Seconds</div>
- </div>
- <p>Saturday, 20 February 2027 · [Add ceremony time]</p>
- <p>Bethel Apostolic Ark, Tetlow Lane, Salford</p>
- <div class="ornament">❧ ✦ ❧</div>
-</div></section>
-<section><div class="wrap">
- <div class="kicker">Our memories</div><h2>A little glimpse of our story</h2>
- <p>Replace each sample frame with your favourite photos. Use the arrows to browse, or let the pictures play automatically.</p>
- <div class="gallery" id="gallery"></div>
- <div style="margin:20px"><button id="prev">← Previous</button> <button id="next">Next →</button> <button id="auto">Pause slideshow</button></div>
-</div></section>
-<section><div class="wrap"><h2>We can't wait to celebrate with you</h2>
- <p>“Therefore what God has joined together, let no one separate.” — Mark 10:9</p>
- <p>[Add your RSVP contact details]</p></div></section>
-<footer>Made with love · Dawit &amp; Gelila</footer>
-<script>
-const target = new Date('2027-02-20T12:00:00');
-function tick(){
- let ms=Math.max(0,target-new Date()), d=Math.floor(ms/86400000);
- document.getElementById('days').textContent=d;
- document.getElementById('hours').textContent=Math.floor(ms/3600000)%24;
- document.getElementById('minutes').textContent=Math.floor(ms/60000)%60;
- document.getElementById('seconds').textContent=Math.floor(ms/1000)%60;
-}
-tick();setInterval(tick,1000);
-const gallery=document.getElementById('gallery');let current=0,playing=true,timer;
-for(let i=1;i<=10;i++){
- const tile=document.createElement('div');tile.className='tile';tile.innerHTML=`<span>Sample photo ${i} · choose your picture below</span><input type="file" accept="image/*" aria-label="Choose photo ${i}">`;
- const input=tile.querySelector('input');
- input.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;let img=tile.querySelector('img');if(!img){img=document.createElement('img');tile.prepend(img)}img.src=URL.createObjectURL(f);tile.querySelector('span').textContent=f.name;});
- gallery.appendChild(tile);
-}
-const tiles=[...gallery.children];
-function show(){tiles.forEach((t,i)=>t.style.display=(i>=current&&i<current+3)?'grid':'none')}
-function next(){current=(current+1)%tiles.length;show()}
-function prev(){current=(current-1+tiles.length)%tiles.length;show()}
-document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
-const auto=document.getElementById('auto');
-function start(){timer=setInterval(next,3500);playing=true;auto.textContent='Pause slideshow'}
-function stop(){clearInterval(timer);playing=false;auto.textContent='Play slideshow'}
-auto.onclick=()=>playing?stop():start();show();start();
+  <noscript><p class="noscript">Please turn on JavaScript to view this invitation.</p></noscript>
+  <a class="skip" href="#invitation">Skip to invitation</a>
 
-// YouTube attempts autoplay on page load. Most mobile browsers block
-// audible autoplay until the visitor taps; the button enables sound.
-let ytPlayer, soundOn = false;
-const soundBtn = document.getElementById('soundBtn');
-function onYouTubeIframeAPIReady(){
- ytPlayer = new YT.Player('ytPlayer', {
-  videoId: '3wP0XdcktCE',
-  playerVars: {autoplay:1, controls:0, playsinline:1, loop:1, playlist:'3wP0XdcktCE', rel:0},
-  events: {
-   onReady: function(e){
-    e.target.setVolume(65);
-    e.target.playVideo();
-    soundBtn.textContent = '🔊 Enable song / Mute';
-   }
-  }
- });
-}
-const ytScript=document.createElement('script');
-ytScript.src='https://www.youtube.com/iframe_api';
-document.head.appendChild(ytScript);
-soundBtn.onclick=()=>{
- if(!ytPlayer || !ytPlayer.playVideo){alert('The song is loading. Please try again in a moment.');return;}
- if(soundOn){ytPlayer.mute();soundOn=false;soundBtn.textContent='🔇 Muted — tap for sound';}
- else{ytPlayer.unMute();ytPlayer.setVolume(65);ytPlayer.playVideo();soundOn=true;soundBtn.textContent='🔊 Mute song';}
-};
-</script>
-</body></html>
+  <nav class="dots-nav" aria-label="Sections">
+    <a href="#home"><span>Home</span></a>
+    <a href="#invitation"><span>Invitation</span></a>
+    <a href="#date"><span>Save the Date</span></a>
+    <a href="#programme"><span>Programme</span></a>
+    <a href="#gallery"><span>Moments</span></a>
+    <a href="#thanks"><span>Thank You</span></a>
+    <a href="#join"><span>Venue &amp; RSVP</span></a>
+  </nav>
+
+  <main>
+    <!-- 1. INTRO. The video file path is set in config.js -->
+    <section id="home" class="hero">
+      <video id="heroVideo" autoplay muted loop playsinline webkit-playsinline preload="auto"
+             disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
+      <div class="hero-shade"></div>
+      <div class="hero-text">
+        <h1 class="script names"><span data-bind="groomName"></span> <em>&amp;</em> <span data-bind="brideName"></span></h1>
+        <p class="caps wide">Save the Date</p>
+        <p class="serif hero-date" data-bind="dateLong"></p>
+      </div>
+      <a class="scroll-cue" href="#invitation" aria-label="Scroll to the invitation">
+        <span class="caps">Scroll</span>
+        <svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 2v28M4 22l8 8 8-8"/></svg>
+      </a>
+    </section>
+
+    <!-- 2. INVITATION -->
+    <section id="invitation" class="panel">
+      <div class="narrow center">
+        <div class="ornament reveal" aria-hidden="true"></div>
+        <h2 class="script reveal">You Are Invited</h2>
+        <p class="serif greeting reveal" data-bind="invitationGreeting"></p>
+        <div id="invitationText" class="serif prose"></div>
+        <blockquote class="verse reveal">
+          <p data-bind="verseText"></p>
+          <cite class="caps" data-bind="verseRef"></cite>
+        </blockquote>
+        <p class="serif reveal">With love and gratitude,</p>
+        <p class="script signature reveal"><span data-bind="groomName"></span> &amp; <span data-bind="brideName"></span></p>
+        <div class="ornament reveal" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 3. SAVE THE DATE. Background photo path is set in config.js -->
+    <section id="date" class="panel date-panel">
+      <div class="bg" data-bg="calendar"></div>
+      <div class="narrow center">
+        <h2 class="script reveal">Save the Date</h2>
+        <p class="caps wide reveal"><span data-bind="groomName"></span> &amp; <span data-bind="brideName"></span></p>
+        <div class="calendar reveal">
+          <h3 class="serif" id="calTitle"></h3>
+          <table aria-labelledby="calTitle"><thead></thead><tbody></tbody></table>
+          <p class="caps" data-bind="dateFull"></p>
+          <p class="note sample-note" hidden>Sample date shown. Set yours in config.js.</p>
+        </div>
+        <p class="script journey reveal">Our Journey Begins</p>
+        <div class="countdown reveal" id="countdown" role="timer" aria-label="Time until the wedding">
+          <div><b data-unit="d">0</b><span>Days</span></div>
+          <div><b data-unit="h">0</b><span>Hours</span></div>
+          <div><b data-unit="m">0</b><span>Minutes</span></div>
+          <div><b data-unit="s">0</b><span>Seconds</span></div>
+        </div>
+        <p class="serif after-message" id="afterMessage" hidden></p>
+        <button type="button" class="btn reveal" id="icsButton">Add to Calendar</button>
+      </div>
+    </section>
+
+    <!-- 4. PROGRAMME. Edit items in config.js -->
+    <section id="programme" class="panel alt">
+      <div class="narrow center">
+        <h2 class="script reveal">Order of Ceremony</h2>
+        <p class="serif sub reveal">Join us as we celebrate this blessed occasion.</p>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- 5. GALLERIES. Photo paths are set in config.js -->
+    <section id="gallery" class="panel">
+      <div class="narrow center"><h2 class="script reveal">Our Beautiful Moments</h2></div>
+      <div id="galleries"></div>
+    </section>
+
+    <!-- 6. THANK YOU. Photo path is set in config.js (backgrounds.thankYou) -->
+    <section id="thanks" class="panel alt">
+      <div class="narrow center">
+        <figure class="arch reveal" id="thanksPhoto"><span class="caps">Your photograph</span></figure>
+        <h2 class="script reveal">Thank You</h2>
+        <div id="thankYouText" class="serif prose"></div>
+        <div class="ornament reveal" aria-hidden="true"></div>
+        <p class="serif reveal">With love,</p>
+        <p class="script signature reveal"><span data-bind="groomName"></span> &amp; <span data-bind="brideName"></span></p>
+      </div>
+    </section>
+
+    <!-- 7. VENUE & RSVP -->
+    <section id="join" class="panel">
+      <div class="narrow center">
+        <h2 class="script reveal">Join Us</h2>
+        <div class="details reveal">
+          <h3 class="serif" data-bind="venueName"></h3>
+          <address data-bind="venueAddress"></address>
+          <dl>
+            <div><dt class="caps">Date</dt><dd data-bind="dateLong"></dd></div>
+            <div><dt class="caps">Begins</dt><dd data-bind="startLabel"></dd></div>
+            <div><dt class="caps">Ends</dt><dd data-bind="endLabel"></dd></div>
+          </dl>
+          <a class="btn" id="directions" target="_blank" rel="noopener">Get Directions</a>
+          <p class="note" id="directionsNote" role="status"></p>
+        </div>
+
+        <h3 class="script rsvp-title reveal">RSVP</h3>
+        <!-- Field names here are what your form service receives -->
+        <form id="rsvpForm" class="reveal" name="rsvp" method="POST" data-netlify="true" netlify-honeypot="website">
+          <input type="hidden" name="form-name" value="rsvp">
+          <p class="trap" aria-hidden="true"><label>Leave blank <input name="website" tabindex="-1" autocomplete="off"></label></p>
+          <label for="fullName">Full name</label>
+          <input id="fullName" name="name" type="text" autocomplete="name" required maxlength="100">
+          <fieldset>
+            <legend>Will you attend?</legend>
+            <label class="choice"><input type="radio" name="attending" value="Attending" required><span>Attending</span></label>
+            <label class="choice"><input type="radio" name="attending" value="Not attending"><span>Not attending</span></label>
+          </fieldset>
+          <div id="guestsField">
+            <label for="guests">Number of guests (including you)</label>
+            <select id="guests" name="guests"></select>
+          </div>
+          <label for="message">Message <small>(optional)</small></label>
+          <textarea id="message" name="message" rows="3" maxlength="600"></textarea>
+          <button type="submit" class="btn solid">Confirm Attendance</button>
+          <p class="status" id="rsvpStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="script signature"><span data-bind="groomName"></span> &amp; <span data-bind="brideName"></span></p>
+    <p class="caps" data-bind="dateLong"></p>
+    <p class="serif">With love and gratitude.</p>
+  </footer>
+
+  <!-- MUSIC. The MP3 path is set in config.js -->
+  <audio id="music" loop preload="auto"></audio>
+  <button type="button" id="soundButton" class="sound" aria-label="Play music" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9v6h4l5 4V5L8 9z"/>
+      <path class="waves" d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>
+      <path class="cross" d="M16.5 9.5l5 5M21.5 9.5l-5 5"/>
+    </svg>
+  </button>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button type="button" class="lb-close" aria-label="Close photo">&times;</button>
+    <button type="button" class="arrow prev" aria-label="Previous photo">&#8249;</button>
+    <img alt="">
+    <button type="button" class="arrow next" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
