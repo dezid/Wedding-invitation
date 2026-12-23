@@ -38,7 +38,7 @@ h2.script{font-size:clamp(3rem,13vw,5rem);font-weight:400;line-height:1.15;margi
 .ornament:empty{background:radial-gradient(circle,var(--gold) 3px,transparent 4px) center/12px 12px no-repeat}
 
 .verse{border-block:1px solid color-mix(in srgb,var(--gold) 45%,transparent);padding:2rem .5rem;margin:1rem 0 2.5rem}
-.verse p{font:italic 400 1.6rem/1.5 var(--serif);margin-bottom:.75rem}
+.verse p{font:italic 400 1rem/1.5 var(--serif);margin-bottom:.75rem}
 .verse cite{color:var(--gold)}
 
 .btn{display:inline-block;background:transparent;border:1px solid var(--gold);color:var(--white);border-radius:40px;padding:.95rem 2rem;min-height:48px;cursor:pointer;text-decoration:none;font:400 .74rem/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;transition:background .3s,color .3s}
@@ -136,7 +136,7 @@ form .btn{width:100%;margin-top:1.75rem}
 .status{margin-top:1rem;text-align:center;color:var(--gold)}
 .trap{position:absolute;left:-9999px}
 
-footer{text-align:center;padding:4rem 1.5rem 7rem;border-top:1px solid #262626}
+footer{text-align:center;padding:1rem 1.5rem 7rem;border-top:1px solid #262626}
 
 /* Section navigation */
 .dots-nav{position:fixed;right:2px;top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:.4s}
@@ -174,4 +174,108 @@ footer{text-align:center;padding:4rem 1.5rem 7rem;border-top:1px solid #262626}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none}
+}
+
+/* ---------- Phone fitting ---------- */
+/* Intro grows to fit its text, so nothing is clipped */
+.hero{height:auto;min-height:100vh;min-height:100svh;padding:2rem 0 5.5rem}
+.hero-text{padding:0 1.25rem}
+.names{font-size:clamp(2.6rem,min(13vw,11vh),7rem)}
+/* A whole gallery photo stays visible on short screens */
+.gallery{width:100%;max-width:min(460px,max(240px,62vh))}
+
+/* Small or short phones */
+@media (max-width:360px),(max-height:620px){
+  .names{margin-bottom:.75rem}
+  .hero-date{font-size:1.2rem}
+}
+/* Phone turned sideways */
+@media (orientation:landscape) and (max-height:500px){
+  .hero{padding:1rem 0 4.5rem}
+  .names{font-size:clamp(2.2rem,11vh,3.5rem);margin-bottom:.25rem}
+  .names span,.names em{display:inline}
+  .scroll-cue span{display:none}
+  .panel{padding-block:3.5rem}
+}
+
+/* ---------- Opening envelope ---------- */
+:root{--ivory:#f4ecdc;--rose:#a8686c}
+.env-screen{display:none}
+html.locked,html.locked body{overflow:hidden}
+html.locked :is(main,footer,.dots-nav,.sound,.skip){visibility:hidden}
+html.locked .env-screen,.env-screen.leaving{display:flex}
+#home:focus{outline:none}
+.env-screen{--w:max(170px,min(78vw,340px,calc((100vh - 250px) / 1.55)));--w:max(170px,min(78vw,340px,calc((100svh - 250px) / 1.55)));
+  position:fixed;inset:0;z-index:40;flex-direction:column;align-items:center;overflow-x:hidden;overflow-y:auto;padding:1rem;color:#5d4a32;text-align:center;
+  background:radial-gradient(circle at 50% 40%,#fffdf8,var(--ivory) 65%,#e6d9c1)}
+.env-screen.leaving{opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+.env-head{margin-top:auto;transition:opacity .6s}
+.env-head .script{font-size:clamp(1.8rem,7vw,2.5rem);line-height:1.3;color:#96723d;margin-bottom:1.25rem;overflow-wrap:anywhere}
+.branch{position:fixed;width:min(30vw,190px);fill:#b9975f;opacity:.38;pointer-events:none}
+.branch .twig{fill:none;stroke:#b9975f;stroke-width:1.5}
+.branch.tl{top:-10px;left:-12px;transform:rotate(150deg)}
+.branch.br{bottom:-10px;right:-12px;transform:rotate(-30deg)}
+
+.envelope{position:relative;flex:none;width:var(--w);height:calc(var(--w) * 1.55);cursor:pointer;perspective:1400px;-webkit-tap-highlight-color:transparent;
+  transition:transform 1.4s cubic-bezier(.4,0,.2,1);animation:rise 1.4s both}
+.envelope>*{position:absolute}
+.env-back{inset:0;border-radius:6px;box-shadow:0 24px 50px -18px rgba(90,65,30,.45),0 2px 8px rgba(90,65,30,.15);
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 9px),linear-gradient(160deg,#e9bd4f,#c9942a)}
+.env-card{left:7%;right:7%;top:5%;height:86%;z-index:2;background:#fffdf9;border-radius:4px;box-shadow:0 2px 14px rgba(80,55,20,.28);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:.35rem;padding:1.25rem .75rem;color:#96723d;
+  transition:transform 1.3s cubic-bezier(.3,.7,.2,1) 1.6s}
+.env-card::after{content:"";position:absolute;inset:8px;border:1px solid rgba(169,132,74,.45);border-radius:2px}
+.env-card .script{font-size:calc(var(--w) * .095);line-height:1.25;overflow-wrap:anywhere}
+.env-card .serif{font-size:calc(var(--w) * .055)}
+.env-card .caps{font-size:max(.55rem,calc(var(--w) * .032))}
+.env-pocket{inset:0;z-index:3;border-radius:6px;clip-path:polygon(0 0,50% 39.500%,100% 0,100% 100%,0 100%);
+  background:linear-gradient(20deg,#efe4cc,#f8f1e1 55%,#f3ead6)}
+.env-flap{left:0;right:0;top:0;height:40%;z-index:4;transform-origin:top;transform-style:preserve-3d;
+  transition:transform 1.2s cubic-bezier(.5,0,.3,1) .55s,z-index 0s 1.15s;filter:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.out{clip-path:polygon(0 0,100% 0,54% 96%,50% 100%,46% 96%);background:linear-gradient(175deg,#f6eedb,#dfcb9f)}
+.face.in{clip-path:polygon(0 100%,100% 100%,54% 4%,50% 0,46% 4%);transform:rotateX(180deg);
+  background:repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 9px),linear-gradient(0deg,#d9a838,#ecc25a)}
+
+.env-cord{inset:0;z-index:5;pointer-events:none;transition:opacity .7s .2s,transform .8s .2s}
+.env-cord i{position:absolute;left:-2%;width:54%;height:2px;background:repeating-linear-gradient(90deg,#a57a35 0 3px,#d9b56b 3px 5px);box-shadow:0 1px 2px rgba(80,55,20,.3);top:40%}
+.env-cord i:nth-child(1){transform:rotate(5deg);transform-origin:right}
+.env-cord i:nth-child(2){transform:rotate(-5deg);transform-origin:right}
+.env-cord i:nth-child(3),.env-cord i:nth-child(4){left:48%}
+.env-cord i:nth-child(3){transform:rotate(-5deg);transform-origin:left}
+.env-cord i:nth-child(4){transform:rotate(5deg);transform-origin:left}
+
+.env-ornament{left:50%;top:40%;width:0;height:0;z-index:6;transition:opacity .7s .25s,transform .8s .1s}
+.env-ornament>*{position:absolute}
+.sprig{width:calc(var(--w) * .34);left:calc(var(--w) * -.15);bottom:calc(var(--w) * .06)}
+.sprig .stems{fill:none;stroke:#a77d35;stroke-width:1.3}
+.tail{width:14px;left:-10px;top:calc(var(--w) * .06);height:calc(var(--w) * .26);transform:rotate(9deg);transform-origin:top;
+  background:linear-gradient(90deg,#a77d35 2px,transparent 2px 6px,#c39a4c 6px 8px,transparent 8px 12px,#a77d35 12px)}
+.seal{width:calc(var(--w) * .27);left:calc(var(--w) * -.135);top:calc(var(--w) * -.135);filter:drop-shadow(0 3px 4px rgba(70,45,15,.45));animation:glow 3s ease-in-out infinite}
+.seal .emboss{fill:#c99f62;stroke:#e9cc98}
+.seal .emboss-shadow{fill:#6b481f;stroke:#6b481f;opacity:.7}
+@keyframes glow{50%{filter:drop-shadow(0 3px 10px rgba(190,145,70,.85))}}
+.envelope:hover .seal{transform:scale(1.05)}
+.seal{transition:transform .3s}
+
+.env-button{position:relative;z-index:1;margin:1.75rem 0 auto;flex:none;display:inline-flex;align-items:center;gap:.9rem;min-height:52px;padding:.9rem 2rem;border:1px solid rgba(255,255,255,.5);border-radius:40px;
+  background:var(--rose);color:#fff;font:500 .76rem var(--sans);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 24px -10px rgba(120,60,65,.7);transition:opacity .5s,filter .3s}
+.env-button:hover{filter:brightness(1.08)}
+.env-button:focus-visible{outline-color:#5d4a32}
+.env-button svg{width:24px;height:12px;fill:none;stroke:#fff;stroke-width:1.4}
+
+/* Opening sequence: seal and cord lift away, flap opens, card rises */
+.opening .env-head,.opening .env-button{opacity:0;pointer-events:none}
+.opening .envelope{transform:translateY(15%)}
+.opening .env-ornament{opacity:0;transform:translateY(24px) scale(1.15)}
+.opening .env-cord{opacity:0;transform:translateY(30px)}
+.opening .env-flap{transform:rotateX(180deg);z-index:1}
+.opening .env-card{transform:translateY(-37%)}
+
+@media (max-height:520px){
+  .env-screen{--w:max(130px,calc((100svh - 110px) / 1.55))}
+  .env-head{display:none}
+  .env-button{margin-top:.9rem}
+  .envelope{margin-top:auto}
+  .opening .envelope{transform:translateY(32%)}
 }

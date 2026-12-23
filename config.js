@@ -20,14 +20,22 @@ window.WEDDING_CONFIG = {
   /* ---------- Venue ---------- */
   venueName: "Bethel Apostolic Ark",
   venueAddress: "Tetlow Lane, Salford M7 4BU",
-  mapsLink: "https://maps.app.goo.gl/hRzz6pDjBqYsPFzL9?g_st=ic",                // optional: paste a Google Maps share link to override the address search
+  mapsLink: "https://maps.app.goo.gl/hRzz6pDjBqYsPFzL9?g_st=ic",
+
+  /* ---------- Opening envelope ----------
+     Shown once per visit (until the browser tab is closed).
+     To see it again while testing, add ?envelope to the end of the web address. */
+  envelope: {
+    enabled: true,
+    kicker: "You are invited",
+    buttonText: "Open Invitation"
+  },
 
   /* ---------- Words ---------- */
   invitationGreeting: "Dear Family and Friends,",
   invitationText: [
     "By God's grace and with grateful hearts, we are delighted to invite you to celebrate one of the most special days of our lives.",
-    "God has brought us together and blessed our journey. As we begin this beautiful new chapter, we kindly request the honour of your presence to witness and celebrate our union in marriage.",
-    "Your presence, prayers and blessings will make our day even more special."
+    
   ],
   bibleVerse: {
     text: "ምድርና ሞላዋ ለእግዚአብሔር ናት፥ ዓለምም በእርስዋም የሚኖሩ ሁሉ።",
@@ -35,8 +43,6 @@ window.WEDDING_CONFIG = {
   },
   thankYouText: [
     "Thank you for your presence, prayers, love and blessings.",
-    "We are truly grateful to share this special moment in our lives with you.",
-    "We look forward to celebrating with you and creating beautiful memories together."
   ],
 
   /* ---------- Programme ----------
@@ -95,7 +101,9 @@ window.WEDDING_CONFIG = {
     black: "#0a0a0a",
     charcoal: "#161616",
     white: "#f7f4ee",
-    gold: "#cfb587"
+    gold: "#cfb587",
+    ivory: "#f4ecdc",       // envelope
+    rose: "#a8686c"         // envelope button
   },
 
   /* ---------- RSVP ----------  see README.md

@@ -13,10 +13,46 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    /* Runs before the page is drawn, so content never flashes before the envelope */
+    (function (root) {
+      root.classList.add("js");
+      var opened = false;
+      try { opened = sessionStorage.getItem("invitationOpened") === "1"; } catch (e) {}
+      if (!opened || /[?&]envelope\b/.test(location.search)) root.classList.add("locked");
+    })(document.documentElement);
+  </script>
 </head>
 <body>
   <noscript><p class="noscript">Please turn on JavaScript to view this invitation.</p></noscript>
+  <!-- OPENING ENVELOPE. Wording is set in config.js (envelope) -->
+  <div class="env-screen" id="envelopeScreen" role="dialog" aria-modal="true" aria-labelledby="envTitle">
+    <svg class="branch tl" viewBox="0 0 120 200" aria-hidden="true"><path class="twig" d="M12 188C40 140 62 96 66 14"/><path class="leaf" transform="translate(24 168) rotate(-155)" d="M0 0C9.0 -9.6 22.5 -7.5 30 0C22.5 7.5 9.0 9.6 0 0z"/><path class="leaf" transform="translate(30 157) rotate(-12)" d="M0 0C10.2 -10.9 25.5 -8.5 34 0C25.5 8.5 10.2 10.9 0 0z"/><path class="leaf" transform="translate(42 135) rotate(-150)" d="M0 0C10.2 -10.9 25.5 -8.5 34 0C25.5 8.5 10.2 10.9 0 0z"/><path class="leaf" transform="translate(48 124) rotate(-20)" d="M0 0C10.8 -11.5 27.0 -9.0 36 0C27.0 9.0 10.8 11.5 0 0z"/><path class="leaf" transform="translate(55 103) rotate(-145)" d="M0 0C9.6 -10.2 24.0 -8.0 32 0C24.0 8.0 9.6 10.2 0 0z"/><path class="leaf" transform="translate(60 91) rotate(-28)" d="M0 0C10.2 -10.9 25.5 -8.5 34 0C25.5 8.5 10.2 10.9 0 0z"/><path class="leaf" transform="translate(64 70) rotate(-135)" d="M0 0C8.4 -9.0 21.0 -7.0 28 0C21.0 7.0 8.4 9.0 0 0z"/><path class="leaf" transform="translate(66 57) rotate(-42)" d="M0 0C9.0 -9.6 22.5 -7.5 30 0C22.5 7.5 9.0 9.6 0 0z"/><path class="leaf" transform="translate(66 36) rotate(-125)" d="M0 0C7.2 -7.7 18.0 -6.0 24 0C18.0 6.0 7.2 7.7 0 0z"/><path class="leaf" transform="translate(66 24) rotate(-55)" d="M0 0C7.2 -7.7 18.0 -6.0 24 0C18.0 6.0 7.2 7.7 0 0z"/><path class="leaf" transform="translate(66 15) rotate(-90)" d="M0 0C6.0 -6.4 15.0 -5.0 20 0C15.0 5.0 6.0 6.4 0 0z"/></svg><svg class="branch br" viewBox="0 0 120 200" aria-hidden="true"><path class="twig" d="M12 188C40 140 62 96 66 14"/><path class="leaf" transform="translate(24 168) rotate(-155)" d="M0 0C9.0 -9.6 22.5 -7.5 30 0C22.5 7.5 9.0 9.6 0 0z"/><path class="leaf" transform="translate(30 157) rotate(-12)" d="M0 0C10.2 -10.9 25.5 -8.5 34 0C25.5 8.5 10.2 10.9 0 0z"/><path class="leaf" transform="translate(42 135) rotate(-150)" d="M0 0C10.2 -10.9 25.5 -8.5 34 0C25.5 8.5 10.2 10.9 0 0z"/><path class="leaf" transform="translate(48 124) rotate(-20)" d="M0 0C10.8 -11.5 27.0 -9.0 36 0C27.0 9.0 10.8 11.5 0 0z"/><path class="leaf" transform="translate(55 103) rotate(-145)" d="M0 0C9.6 -10.2 24.0 -8.0 32 0C24.0 8.0 9.6 10.2 0 0z"/><path class="leaf" transform="translate(60 91) rotate(-28)" d="M0 0C10.2 -10.9 25.5 -8.5 34 0C25.5 8.5 10.2 10.9 0 0z"/><path class="leaf" transform="translate(64 70) rotate(-135)" d="M0 0C8.4 -9.0 21.0 -7.0 28 0C21.0 7.0 8.4 9.0 0 0z"/><path class="leaf" transform="translate(66 57) rotate(-42)" d="M0 0C9.0 -9.6 22.5 -7.5 30 0C22.5 7.5 9.0 9.6 0 0z"/><path class="leaf" transform="translate(66 36) rotate(-125)" d="M0 0C7.2 -7.7 18.0 -6.0 24 0C18.0 6.0 7.2 7.7 0 0z"/><path class="leaf" transform="translate(66 24) rotate(-55)" d="M0 0C7.2 -7.7 18.0 -6.0 24 0C18.0 6.0 7.2 7.7 0 0z"/><path class="leaf" transform="translate(66 15) rotate(-90)" d="M0 0C6.0 -6.4 15.0 -5.0 20 0C15.0 5.0 6.0 6.4 0 0z"/></svg>
+    <header class="env-head">
+      <p class="caps wide" id="envTitle" data-bind="envKicker"></p>
+      <p class="script"><span data-bind="groomName"></span> &amp; <span data-bind="brideName"></span></p>
+    </header>
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="env-card">
+        <p class="caps">Save the Date</p>
+        <p class="script"><span data-bind="groomName"></span><br>&amp;<br><span data-bind="brideName"></span></p>
+        <p class="serif" data-bind="dateLong"></p>
+      </div>
+      <div class="env-pocket"></div>
+      <div class="env-flap"><div class="face out"></div><div class="face in"></div></div>
+      <div class="env-cord" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="env-ornament"><svg class="sprig" viewBox="0 0 120 150" aria-hidden="true"><g class="stems"><path d="M60 150Q41 84.0 30 18"/><path d="M60 150Q52 96.0 52 42"/><path d="M60 150Q62 90.0 72 30"/><path d="M60 150Q46 101.0 40 52"/><path d="M60 150Q57 106.0 62 62"/><path d="M60 150Q66 101.0 80 52"/><path d="M60 150Q51 111.0 50 72"/></g><g transform="translate(30 18)" fill="#e3ab1f"><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(0)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(36)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(72)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(108)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(144)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(180)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(216)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(252)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(288)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(324)"/><circle r="4.0" fill="#f3c83f"/><circle r="1.8" fill="#b98314"/></g><g transform="translate(52 42)" fill="#e3ab1f"><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(0)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(36)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(72)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(108)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(144)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(180)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(216)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(252)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(288)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(324)"/><circle r="4.5" fill="#f3c83f"/><circle r="2.0" fill="#b98314"/></g><g transform="translate(72 30)" fill="#e3ab1f"><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(0)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(36)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(72)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(108)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(144)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(180)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(216)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(252)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(288)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(324)"/><circle r="4.0" fill="#f3c83f"/><circle r="1.8" fill="#b98314"/></g><g transform="translate(40 52)" fill="#e3ab1f"><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(0)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(36)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(72)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(108)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(144)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(180)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(216)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(252)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(288)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(324)"/><circle r="4.0" fill="#f3c83f"/><circle r="1.8" fill="#b98314"/></g><g transform="translate(62 62)" fill="#e3ab1f"><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(0)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(36)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(72)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(108)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(144)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(180)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(216)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(252)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(288)"/><ellipse cx="0" cy="-6.2" rx="3.0" ry="5.5" transform="rotate(324)"/><circle r="4.5" fill="#f3c83f"/><circle r="2.0" fill="#b98314"/></g><g transform="translate(80 52)" fill="#e3ab1f"><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(0)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(36)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(72)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(108)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(144)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(180)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(216)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(252)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(288)"/><ellipse cx="0" cy="-5.6" rx="2.7" ry="5.0" transform="rotate(324)"/><circle r="4.0" fill="#f3c83f"/><circle r="1.8" fill="#b98314"/></g><g transform="translate(50 72)" fill="#e3ab1f"><ellipse cx="0" cy="-5.0" rx="2.4" ry="4.4" transform="rotate(0)"/><ellipse cx="0" cy="-5.0" rx="2.4" ry="4.4" transform="rotate(36)"/><ellipse cx="0" cy="-5.0" rx="2.4" ry="4.4" transform="rotate(72)"/><ellipse cx="0" cy="-5.0" rx="2.4" ry="4.4" transform="rotate(108)"/><ellipse cx="0" cy="-5.0" rx="2.4" ry="4.4" transform="rotate(144)"/><ellipse cx="0" cy="-5.0" rx="2.4" ry="4.4" transform="rotate(180)"/><ellipse cx="0" cy="-5.0" rx="2.4" ry="4.4" transform="rotate(216)"/><ellipse cx="0" cy="-5.0" rx="2.4" ry="4.4" transform="rotate(252)"/><ellipse cx="0" cy="-5.0" rx="2.4" ry="4.4" transform="rotate(288)"/><ellipse cx="0" cy="-5.0" rx="2.4" ry="4.4" transform="rotate(324)"/><circle r="3.6" fill="#f3c83f"/><circle r="1.6" fill="#b98314"/></g></svg><span class="tail"></span><svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+<defs><radialGradient id="wax" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#d9b37a"/><stop offset=".55" stop-color="#ad8148"/><stop offset="1" stop-color="#7c572c"/></radialGradient></defs>
+<path d="M96.5 43.9Q97.5 50.0 95.7 55.9Q93.9 61.8 93.0 68.0Q92.0 74.2 87.2 78.3Q82.5 82.5 77.5 85.8Q72.5 89.0 67.3 92.2Q62.2 95.4 56.1 96.5Q50.0 97.5 44.1 95.7Q38.2 93.9 32.0 93.0Q25.8 92.0 21.6 87.2Q17.5 82.5 14.2 77.5Q11.0 72.5 7.8 67.3Q4.6 62.2 3.5 56.1Q2.5 50.0 4.3 44.1Q6.1 38.2 7.0 32.0Q8.0 25.7 12.8 21.6Q17.5 17.5 22.5 14.2Q27.5 11.0 32.6 7.8Q37.8 4.6 43.9 3.5Q50.0 2.5 55.9 4.3Q61.8 6.1 68.0 7.0Q74.2 8.0 78.3 12.8Q82.5 17.5 85.8 22.5Q89.0 27.5 92.2 32.6Q95.4 37.8 96.5 43.9z" fill="url(#wax)"/>
+<circle cx="50" cy="50" r="34" fill="none" stroke="#e6c791" stroke-width="2" opacity=".65"/>
+<circle cx="50" cy="50" r="32" fill="none" stroke="#6e4b24" stroke-width="1.500" opacity=".5"/>
+<g class="emboss-shadow" transform="translate(1 1.500)"><path d="M50 72C50 58 51 44 54 28" fill="none" stroke-width="2"/><path class="e" transform="translate(50 66) rotate(-150)" d="M0 0C4.5 -4.8 11.2 -3.8 15 0C11.2 3.8 4.5 4.8 0 0z"/><path class="e" transform="translate(50 62) rotate(-30)" d="M0 0C4.8 -5.1 12.0 -4.0 16 0C12.0 4.0 4.8 5.1 0 0z"/><path class="e" transform="translate(51 53) rotate(-145)" d="M0 0C4.8 -5.1 12.0 -4.0 16 0C12.0 4.0 4.8 5.1 0 0z"/><path class="e" transform="translate(51 49) rotate(-35)" d="M0 0C4.8 -5.1 12.0 -4.0 16 0C12.0 4.0 4.8 5.1 0 0z"/><path class="e" transform="translate(52 40) rotate(-135)" d="M0 0C4.2 -4.5 10.5 -3.5 14 0C10.5 3.5 4.2 4.5 0 0z"/><path class="e" transform="translate(53 37) rotate(-45)" d="M0 0C4.2 -4.5 10.5 -3.5 14 0C10.5 3.5 4.2 4.5 0 0z"/><path class="e" transform="translate(54 29) rotate(-85)" d="M0 0C3.6 -3.8 9.0 -3.0 12 0C9.0 3.0 3.6 3.8 0 0z"/></g><g class="emboss"><path d="M50 72C50 58 51 44 54 28" fill="none" stroke-width="2"/><path class="e" transform="translate(50 66) rotate(-150)" d="M0 0C4.5 -4.8 11.2 -3.8 15 0C11.2 3.8 4.5 4.8 0 0z"/><path class="e" transform="translate(50 62) rotate(-30)" d="M0 0C4.8 -5.1 12.0 -4.0 16 0C12.0 4.0 4.8 5.1 0 0z"/><path class="e" transform="translate(51 53) rotate(-145)" d="M0 0C4.8 -5.1 12.0 -4.0 16 0C12.0 4.0 4.8 5.1 0 0z"/><path class="e" transform="translate(51 49) rotate(-35)" d="M0 0C4.8 -5.1 12.0 -4.0 16 0C12.0 4.0 4.8 5.1 0 0z"/><path class="e" transform="translate(52 40) rotate(-135)" d="M0 0C4.2 -4.5 10.5 -3.5 14 0C10.5 3.5 4.2 4.5 0 0z"/><path class="e" transform="translate(53 37) rotate(-45)" d="M0 0C4.2 -4.5 10.5 -3.5 14 0C10.5 3.5 4.2 4.5 0 0z"/><path class="e" transform="translate(54 29) rotate(-85)" d="M0 0C3.6 -3.8 9.0 -3.0 12 0C9.0 3.0 3.6 3.8 0 0z"/></g></svg></div>
+    </div>
+    <button type="button" class="env-button" id="openButton"><span data-bind="envButton"></span>
+      <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h21M17 1l5 5-5 5"/></svg></button>
+  </div>
+
   <a class="skip" href="#invitation">Skip to invitation</a>
 
   <nav class="dots-nav" aria-label="Sections">
@@ -25,8 +61,9 @@
     <a href="#date"><span>Save the Date</span></a>
     <a href="#programme"><span>Programme</span></a>
     <a href="#gallery"><span>Moments</span></a>
-    <a href="#thanks"><span>Thank You</span></a>
     <a href="#join"><span>Venue &amp; RSVP</span></a>
+    <a href="#thanks"><span>Thank You</span></a>
+    
   </nav>
 
   <main>
@@ -102,19 +139,7 @@
       <div id="galleries"></div>
     </section>
 
-    <!-- 6. THANK YOU. Photo path is set in config.js (backgrounds.thankYou) -->
-    <section id="thanks" class="panel alt">
-      <div class="narrow center">
-        <figure class="arch reveal" id="thanksPhoto"><span class="caps">Your photograph</span></figure>
-        <h2 class="script reveal">Thank You</h2>
-        <div id="thankYouText" class="serif prose"></div>
-        <div class="ornament reveal" aria-hidden="true"></div>
-        <p class="serif reveal">With love,</p>
-        <p class="script signature reveal"><span data-bind="groomName"></span> &amp; <span data-bind="brideName"></span></p>
-      </div>
-    </section>
-
-    <!-- 7. VENUE & RSVP -->
+    <!-- 6. VENUE & RSVP -->
     <section id="join" class="panel">
       <div class="narrow center">
         <h2 class="script reveal">Join Us</h2>
@@ -153,6 +178,16 @@
         </form>
       </div>
     </section>
+    <!-- 7. THANK YOU. Photo path is set in config.js (backgrounds.thankYou) -->
+    <section id="thanks" class="panel alt">
+      <div class="narrow center">
+        <figure class="arch reveal" id="thanksPhoto"><span class="caps">Your photograph</span></figure>
+        <h2 class="script reveal">Thank You</h2>
+        <div id="thankYouText" class="serif prose"></div>
+        <div class="ornament reveal" aria-hidden="true"></div>
+       
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -179,6 +214,6 @@
   </div>
 
   <script src="config.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js" onerror="document.documentElement.classList.remove('locked','js')"></script>
 </body>
 </html>

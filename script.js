@@ -4,7 +4,7 @@
   const C = window.WEDDING_CONFIG;
   if (!C) { document.body.insertAdjacentHTML("afterbegin",
     '<p class="noscript">config.js could not be loaded. Check it for a missing quote or comma.</p>');
-    document.documentElement.classList.remove("js"); return; }
+    document.documentElement.classList.remove("js", "locked"); return; }
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -38,6 +38,7 @@
     venueName: C.venueName, venueAddress: C.venueAddress,
     startLabel: clock(C.startTime), endLabel: clock(C.endTime),
     invitationGreeting: C.invitationGreeting,
+    envKicker: C.envelope?.kicker || "You are invited", envButton: C.envelope?.buttonText || "Open Invitation",
     verseText: C.bibleVerse.text, verseRef: C.bibleVerse.reference
   };
   $$("[data-bind]").forEach(el => { el.textContent = values[el.dataset.bind] ?? ""; });
@@ -294,6 +295,37 @@
   audio.addEventListener("error", () => { sound.hidden = true; stopWaiting(); });
   audio.src = C.music.src;
   startMusic();
+
+  /* ---------- Opening envelope ---------- */
+  const root = document.documentElement, screen = $("#envelopeScreen");
+  if (C.envelope?.enabled === false) root.classList.remove("locked");
+  if (!root.classList.contains("locked")) screen.remove();
+  else {
+    let opening = false;
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const finish = () => {
+      root.classList.remove("locked");
+      window.scrollTo({ top: 0, behavior: "instant" });
+      // replay the intro text animation now that it can be seen
+      const text = $(".hero-text"); text.style.animation = "none"; void text.offsetWidth; text.style.animation = "";
+      screen.classList.add("leaving");
+      $("#home").focus({ preventScroll: true });
+      setTimeout(() => screen.remove(), reduceMotion ? 0 : 1300);
+    };
+    const open = () => {
+      if (opening) return;
+      opening = true;
+      try { sessionStorage.setItem("invitationOpened", "1"); } catch (e) {}
+      if (wantsMusic) startMusic();           // this tap lets the browser play sound
+      playVideo();
+      $("#openButton").disabled = true;
+      screen.classList.add("opening");
+      setTimeout(finish, reduceMotion ? 200 : 3300);
+    };
+    $("#envelope").addEventListener("click", open);
+    $("#openButton").addEventListener("click", open);
+  }
+  $("#home").tabIndex = -1;
 
   /* ---------- Directions ---------- */
   const directions = $("#directions");

@@ -18,6 +18,13 @@ In `config.js` change `groomName`, `brideName`, `date` (YYYY-MM-DD), `startTime`
   for guests in other time zones.
 - "Get Directions" turns on once `venueAddress` is filled in. To pin an exact spot, paste a Google Maps link in `mapsLink`.
 
+## Opening envelope
+Guests see a sealed envelope first; tapping it (or the button) opens the invitation and starts the music.
+It shows once per visit: refreshing the same tab skips it, and a new visit shows it again.
+While testing, add `?envelope` to the end of the address to see it every time.
+Change the wording under `envelope` in config.js, or set `enabled: false` to remove it.
+Its colours are `ivory` and `rose` under `colours`.
+
 ## Programme
 Edit the `programme` list in `config.js`. Replace `time: ""` with e.g. `time: "4:00 PM"` when confirmed.
 Add, remove or reorder lines freely.
